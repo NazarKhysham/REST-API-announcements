@@ -1,0 +1,79 @@
+### GET all announcements
+GET http://localhost:3000/announcements
+
+###
+
+### GET announcements with search
+GET http://localhost:3000/announcements?search=ASUS
+
+###
+
+### GET announcements with sort and page
+GET http://localhost:3000/announcements?sort=oldest&page=1
+
+###
+
+### GET announcement by existing id
+GET http://localhost:3000/announcements/1
+
+###
+
+### GET announcement by non-existing id
+GET http://localhost:3000/announcements/9999
+
+###
+
+### POST valid announcement
+POST http://localhost:3000/announcements
+Content-Type: application/json
+
+{
+  "title": "Продам ноутбук ASUS",
+  "description": "Відмінний стан, 16GB RAM, працює без проблем",
+  "price": 18000,
+  "category": "sale",
+  "contactInfo": "0991234567"
+}
+
+###
+
+### POST invalid announcement
+POST http://localhost:3000/announcements
+Content-Type: application/json
+
+{
+  "title": "abc",
+  "description": "short",
+  "price": -1,
+  "category": "test"
+}
+
+###
+
+### PATCH existing announcement
+PATCH http://localhost:3000/announcements/1
+Content-Type: application/json
+
+{
+  "price": 15000
+}
+
+###
+
+### PATCH non-existing announcement
+PATCH http://localhost:3000/announcements/9999
+Content-Type: application/json
+
+{
+  "price": 15000
+}
+
+###
+
+### DELETE existing announcement
+DELETE http://localhost:3000/announcements/1
+
+###
+
+### DELETE non-existing announcement
+DELETE http://localhost:3000/announcements/9999
